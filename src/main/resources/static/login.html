@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Login</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input{
+            margin: 10px;
+            padding: 10px;
+            width: 250px;
+        }
+
+        button{
+            padding: 10px 20px;
+            background-color: green;
+            color: white;
+            border: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>User Login</h1>
+
+<input type="email" id="email" placeholder="Enter Email">
+<br>
+
+<input type="password" id="password" placeholder="Enter Password">
+<br>
+
+<button onclick="loginUser()">Login</button>
+
+<script>
+
+    async function loginUser(){
+
+        const email =
+            document.getElementById("email").value;
+
+        const password =
+            document.getElementById("password").value;
+
+        const response = await fetch(
+            `http://localhost:8081/auth/login?email=${email}&password=${password}`,
+            {
+                method: "POST"
+            }
+        );
+
+        const token = await response.text();
+
+        localStorage.setItem("token", token);
+
+        alert("Login Successful");
+    }
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>View Appointments</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            text-align: center;
+            margin-top: 30px;
+            background-color: #f5f5f5;
+        }
+
+        table{
+            margin: auto;
+            border-collapse: collapse;
+            width: 80%;
+            background-color: white;
+        }
+
+        th, td{
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        th{
+            background-color: purple;
+            color: white;
+        }
+
+        h1{
+            margin-bottom: 30px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>All Appointments</h1>
+
+<table>
+
+    <thead>
+
+    <tr>
+
+        <th>ID</th>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+
+    </tr>
+
+    </thead>
+
+    <tbody id="appointmentTable">
+
+    </tbody>
+
+</table>
+
+<script>
+
+    async function loadAppointments(){
+
+        const response = await fetch(
+            "http://localhost:8081/appointment/all"
+        );
+
+        const appointments = await response.json();
+
+        let tableData = "";
+
+        appointments.forEach(appointment => {
+
+            tableData += `
+
+                <tr>
+
+                    <td>${appointment.id}</td>
+
+                    <td>${appointment.patientName}</td>
+
+                    <td>${appointment.doctorName}</td>
+
+                    <td>${appointment.appointmentDate}</td>
+
+                    <td>${appointment.timeSlot}</td>
+
+                </tr>
+            `;
+        });
+
+        document.getElementById(
+            "appointmentTable").innerHTML = tableData;
+    }
+
+    loadAppointments();
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+  <title>Book Appointment</title>
+
+  <style>
+
+    body{
+        font-family: Arial;
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    input{
+        margin: 10px;
+        padding: 10px;
+        width: 250px;
+    }
+
+    button{
+        padding: 10px 20px;
+        background-color: purple;
+        color: white;
+        border: none;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<h1>Book Appointment</h1>
+
+<input type="text"
+       id="patientName"
+       placeholder="Patient Name">
+
+<br>
+
+<input type="text"
+       id="doctorName"
+       placeholder="Doctor Name">
+
+<br>
+
+<input type="date"
+       id="appointmentDate">
+
+<br>
+
+<input type="text"
+       id="timeSlot"
+       placeholder="Time Slot">
+
+<br>
+
+<button onclick="bookAppointment()">
+  Book Appointment
+</button>
+
+<script>
+
+  async function bookAppointment(){
+
+      const appointment = {
+
+          patientName:
+              document.getElementById(
+                  "patientName").value,
+
+          doctorName:
+              document.getElementById(
+                  "doctorName").value,
+
+          appointmentDate:
+              document.getElementById(
+                  "appointmentDate").value,
+
+          timeSlot:
+              document.getElementById(
+                  "timeSlot").value
+      };
+
+      const response = await fetch(
+          "http://localhost:8081/appointment/book",
+          {
+              method: "POST",
+
+              headers:{
+                  "Content-Type":"application/json"
+              },
+
+              body: JSON.stringify(appointment)
+          }
+      );
+
+      const data = await response.json();
+
+      alert("Appointment Booked Successfully");
+  }
+
+</script>
+
+</body>
+
+</html>
